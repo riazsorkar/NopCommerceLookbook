@@ -1,0 +1,268 @@
+/* Lookbook Widget Styles */
+.lookbook-widget {
+  position: relative;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.lookbook-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.lookbook-wrapper {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 100%;
+}
+
+.lookbook-slide {
+  flex: 0 0 100%;
+  position: relative;
+}
+
+.lookbook-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.lookbook-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hotspot Styles */
+.lookbook-hotspot {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.hotspot-pulse {
+  width: 24px;
+  height: 24px;
+  background: #007cba;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  position: absolute;
+  animation: pulse 2s infinite;
+  transition: all 0.3s ease;
+}
+
+.lookbook-hotspot:hover .hotspot-pulse {
+  transform: scale(1.2);
+  background: #005a8b;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 124, 186, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 124, 186, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 124, 186, 0);
+  }
+}
+
+/* Tooltip Styles */
+.hotspot-tooltip {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 0;
+  min-width: 280px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.lookbook-hotspot:hover .hotspot-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.tooltip-content {
+  display: flex;
+  padding: 15px;
+  align-items: center;
+}
+
+.product-image {
+  flex: 0 0 80px;
+  margin-right: 15px;
+}
+
+  .product-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+.product-info {
+  flex: 1;
+}
+
+  .product-info h4 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.3;
+  }
+
+.product-price {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #007cba;
+}
+
+.btn-view-product {
+  display: inline-block;
+  background: #007cba;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+  .btn-view-product:hover {
+    background: #005a8b;
+    color: white;
+    text-decoration: none;
+  }
+
+/* Navigation Styles */
+.lookbook-navigation {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.lookbook-btn-prev,
+.lookbook-btn-next {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+  .lookbook-btn-prev:hover,
+  .lookbook-btn-next:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+  }
+
+/* Pagination Styles */
+.lookbook-pagination {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  gap: 8px;
+}
+
+.pagination-bullet {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+  .pagination-bullet.active,
+  .pagination-bullet:hover {
+    background: #007cba;
+    transform: scale(1.2);
+  }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hotspot-tooltip {
+    min-width: 250px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+  }
+
+  .lookbook-hotspot:hover .hotspot-tooltip {
+    transform: translateY(-5px);
+  }
+
+  .tooltip-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .product-image {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .lookbook-navigation {
+    padding: 0 10px;
+  }
+
+  .lookbook-btn-prev,
+  .lookbook-btn-next {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hotspot-tooltip {
+    min-width: 200px;
+  }
+
+  .product-info h4 {
+    font-size: 14px;
+  }
+
+  .product-price {
+    font-size: 16px;
+  }
+
+  .btn-view-product {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

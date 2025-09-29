@@ -1,0 +1,71 @@
+@model PublicInfoModel
+
+@{
+	// Html.AddCssFileParts("~/Plugins/Widgets.Lookbook/Content/css/lookbook.css");
+	// Html.AddScriptParts(ResourceLocation.Footer, "~/Plugins/Widgets.Lookbook/Content/js/lookbook.js");
+}
+<link href="~/Plugins/Widgets.Lookbook/Content/css/lookbook.css" rel="stylesheet" />
+<script src="~/Plugins/Widgets.Lookbook/Content/js/lookbook.js" asp-location="Footer"></script>
+
+@if (Model.Lookbooks.Any())
+{
+	<div class="lookbook-widget">
+		<div class="lookbook-slider"
+			 data-autoplay="@Model.Autoplay.ToString().ToLower()"
+			 data-autoplay-delay="@Model.AutoplayDelay"
+			 data-show-navigation="@Model.ShowNavigation.ToString().ToLower()"
+			 data-show-pagination="@Model.ShowPagination.ToString().ToLower()"
+			 data-transition="@Model.SlideTransition">
+
+			<div class="lookbook-wrapper">
+				@foreach (var lookbook in Model.Lookbooks)
+				{
+					<div class="lookbook-slide">
+						<div class="lookbook-container" data-lookbook-id="@lookbook.PictureId">
+							<img src="@lookbook.PictureUrl" alt="@lookbook.AltText" title="@lookbook.Title" class="lookbook-image" />
+
+							@foreach (var node in lookbook.Nodes)
+							{
+								<div class="lookbook-hotspot"
+									 data-product-id="@node.ProductId"
+									 style="left: @(node.PositionX)%; top: @(node.PositionY)%;">
+									<div class="hotspot-pulse"></div>
+									<div class="hotspot-tooltip">
+										<div class="tooltip-content">
+											<div class="product-image">
+												<img src="@node.ProductPictureUrl" alt="@node.ProductName" />
+											</div>
+											<div class="product-info">
+												<h4>@(!string.IsNullOrEmpty(node.CustomText) ? node.CustomText : node.ProductName)</h4>
+												<p class="product-price">@node.ProductPrice</p>
+												<a href="@node.ProductUrl" class="btn-view-product">View Product</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							}
+						</div>
+					</div>
+				}
+			</div>
+
+			@if (Model.ShowNavigation)
+			{
+				<div class="lookbook-navigation">
+					<button class="lookbook-btn-prev">&lt;</button>
+					<button class="lookbook-btn-next">&gt;</button>
+				</div>
+			}
+
+			@if (Model.ShowPagination && Model.Lookbooks.Count > 1)
+			{
+				<div class="lookbook-pagination">
+					@for (int i = 0; i < Model.Lookbooks.Count; i++)
+					{
+						<button class="pagination-bullet @(i == 0 ? "active" : "")" data-slide="@i"></button>
+					}
+				</div>
+			}
+		</div>
+	</div>
+}

@@ -1,0 +1,11 @@
+{
+  "Group": "Widgets",
+  "FriendlyName": "Lookbook widget",
+  "SystemName": "Widgets.Lookbook",
+  "Version": "1.0.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "Shakawat Hosen Riaz",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Widgets.Lookbook.dll",
+  "Description": "This plugin allows you to create interactive lookbook images with product hotspots for your homepage"
+}
